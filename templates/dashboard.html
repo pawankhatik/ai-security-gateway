@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+<script>
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+</script>
+</head>
+<body>
+<div class="card">
+
+<h2 style="display:flex;justify-content:space-between;">
+<div>
+Welcome {{ user }}
+<span class="role-badge {% if role == 'admin' %}role-admin{% else %}role-standard{% endif %}">
+{{ role }}
+</span>
+</div>
+
+<div>
+<button onclick="toggleDark()">Dark Mode</button>
+<a href="/logout"><button style="background:#dc2626;">Logout</button></a>
+</div>
+</h2>
+
+<div class="chat-box">
+{% if response %}
+<div class="ai-msg">{{ response }}</div>
+{% endif %}
+</div>
+
+<form method="post" action="/chat">
+
+<select name="ai_provider">
+<option value="ChatGPT">ChatGPT</option>
+<option value="Claude">Claude</option>
+<option value="Perplexity">Perplexity</option>
+</select>
+
+<input type="text" name="message" placeholder="Type message..." required>
+
+<button type="submit">Send</button>
+
+</form>
+
+<p>Total Token Usage: {{ tokens }}</p>
+
+{% if role == 'admin' %}
+<a href="/admin">Go to Admin Panel</a>
+{% endif %}
+
+</div>
+</body>
+</html>

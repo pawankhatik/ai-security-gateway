@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Admin Panel – Prompt Logs</h2>
+
+<table border="1" width="100%" cellpadding="8">
+
+<tr>
+<th>Username</th>
+<th>AI</th>
+<th>Prompt</th>
+<th>Masked Prompt</th>
+<th>Time</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+<td>{{ log.username }}</td>
+<td>{{ log.ai }}</td>
+<td>{{ log.prompt }}</td>
+<td>{{ log.masked_prompt }}</td>
+<td>{{ log.time }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/dashboard">
+<button>Back to Dashboard</button>
+</a>
+
+</div>
+
+</body>
+</html>
